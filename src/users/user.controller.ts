@@ -9,10 +9,6 @@ router.post('/', create);
 router.put('/:id', update);
 router.delete('/:id', _delete);
 
-router.get('/', (req, res) => {
-    res.json({ message: 'Users endpoint working' });
-});
-
 export default router;
 
 function getAll(req: any, res: any, next: any) {

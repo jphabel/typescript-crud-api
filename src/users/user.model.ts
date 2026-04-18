@@ -9,6 +9,7 @@ export interface UserAttributes {
     firstName: string;
     lastName: string;
     role: string;
+    verified: boolean;
     createdAt: Date;
     updatedAt: Date;
 }
@@ -23,6 +24,7 @@ export class User extends Model<UserAttributes, UserCreationAttributes> implemen
     public firstName!: string;
     public lastName!: string;
     public role!: string;
+    public verified!: boolean;
     public readonly createdAt!: Date;
     public readonly updatedAt!: Date;
 }
@@ -37,6 +39,7 @@ export default function (sequelize: Sequelize) {
             firstName: { type: DataTypes.STRING, allowNull: false },
             lastName: { type: DataTypes.STRING, allowNull: false },
             role: { type: DataTypes.STRING, allowNull: false },
+            verified: { type: DataTypes.BOOLEAN, allowNull: false, defaultValue: false },
             createdAt: { type: DataTypes.DATE, allowNull: false, defaultValue: DataTypes.NOW },
             updatedAt: { type: DataTypes.DATE, allowNull: false, defaultValue: DataTypes.NOW }
         },

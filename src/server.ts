@@ -3,6 +3,7 @@ import cors from 'cors';
 import { errorHandler } from './_middleware/errorHandler';
 import { db } from './_helpers/db';
 import userController from './users/user.controller';
+import apiRouter from './api';
 
 const app: Application = express();
 
@@ -11,6 +12,7 @@ app.use(express.urlencoded({ extended: true }));
 app.use(cors());
 
 app.use('/users', userController);
+app.use('/api', apiRouter);
 
 app.use(errorHandler);
 
@@ -22,4 +24,4 @@ db.initialize()
         app.listen(port, () => {
             console.log(`✅ Server running on http://localhost:${port}`);
         });
-    })
+    });

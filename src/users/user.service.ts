@@ -28,7 +28,8 @@ async function create(params: any & { password: string }): Promise<void> {
     await db.User.create({
         ...params,
         passwordHash,
-        role: params.role || Role.User
+        role: params.role || Role.User,
+        verified: params.verified ?? false
     });
 }
 
